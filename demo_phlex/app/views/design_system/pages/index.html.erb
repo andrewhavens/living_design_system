@@ -1,0 +1,43 @@
+<p class="text-xs font-semibold tracking-widest text-orange-700 uppercase">Saffron Design System</p>
+<h1 class="mt-2 max-w-2xl font-serif text-5xl leading-tight tracking-tight text-stone-900">The ingredients every Saffron screen is made from.</h1>
+<p class="mt-4 max-w-2xl text-lg text-stone-600">
+  Phlex components styled with Tailwind, each documented from the comment above its class
+  and rendered here from the code that ships.
+</p>
+
+<div class="mt-8 flex flex-wrap gap-3">
+  <%= render(Components::Button.new(variant: :accent, href: design_system_component_path("button"))) { "Browse components" } %>
+  <%= render(Components::Button.new(variant: :outline, href: design_system_page_path("colors"))) { "See the palette" } %>
+</div>
+
+<h2 class="mt-14 mb-4 font-serif text-2xl text-stone-900">A few of them, live</h2>
+<div class="grid gap-4">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <%= render Components::Stat.new(label: "Recipes published", value: "1,284", change: "+36", trend: :up, hint: "this month") %>
+    <%= render Components::Stat.new(label: "Cooked this week", value: "9,410", change: "+12%", trend: :up, hint: "vs. last week") %>
+    <%= render Components::Stat.new(label: "Abandoned drafts", value: "73", change: "+9", trend: :down, hint: "this month") %>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <%= render Components::Card.new(eyebrow: "Dinner · 35 min", title: "Saffron risotto") do %>
+      <p>Arborio rice, slowly fed with stock, finished with butter and a pinch of saffron.</p>
+      <div class="mt-4 flex items-center gap-2">
+        <%= render Components::Avatar.new(name: "Priya Raman", size: :sm) %>
+        <span class="text-sm text-stone-500">Priya Raman</span>
+        <span class="ml-auto"><%= render(Components::Badge.new(tone: :green)) { "Vegetarian" } %></span>
+      </div>
+    <% end %>
+    <%= render Components::Card.new(eyebrow: "Breakfast · 20 min", title: "Shakshuka") do %>
+      <p>Eggs poached in a spiced tomato and pepper sauce, straight from the pan.</p>
+      <div class="mt-4 flex items-center gap-2">
+        <%= render Components::Avatar.new(name: "Tomás Herrera", size: :sm) %>
+        <span class="text-sm text-stone-500">Tomás Herrera</span>
+        <span class="ml-auto"><%= render(Components::Badge.new(tone: :amber)) { "Needs photos" } %></span>
+      </div>
+    <% end %>
+  </div>
+
+  <%= render Components::Callout.new(title: "These are the real components") do %>
+    This page is an ERB view rendering Phlex components, the same classes the app uses.
+  <% end %>
+</div>

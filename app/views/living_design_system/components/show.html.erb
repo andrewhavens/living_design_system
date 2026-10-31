@@ -1,0 +1,64 @@
+<% content_for :title, @component.class_name %>
+<%= design_system_styles_tag %>
+
+<h1 class="lds-page-title"><%= @component.class_name %></h1>
+<div class="lds-description"><%= design_system_markdown(@component.description) %></div>
+<% if @component.note.present? %>
+  <div class="lds-note"><%= design_system_markdown(@component.note) %></div>
+<% end %>
+
+<h2 class="lds-section-title">Arguments</h2>
+<% if @component.arguments.empty? %>
+  <p>None</p>
+<% else %>
+  <div class="lds-args-scroll">
+    <table class="lds-args">
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+      <% @component.arguments.each do |arg| %>
+        <tr>
+          <td><code><%= arg.name %></code></td>
+          <td><%= arg.type %></td>
+          <td><%= arg.default %></td>
+          <td><%= arg.description %></td>
+        </tr>
+      <% end %>
+    </table>
+  </div>
+<% end %>
+
+<% if @component.slots? %>
+  <h2 class="lds-section-title">Slots</h2>
+  <% if @component.slots.empty? %>
+    <p>None</p>
+  <% end %>
+  <% @component.slots.each do |slot| %>
+    <p class="lds-slot"><%= slot.macro %> <span class="lds-slot-name">:<%= slot.name %></span></p>
+  <% end %>
+<% end %>
+
+<h2 class="lds-section-title">Examples</h2>
+<% if @component.examples.empty? %>
+  <p>No documented examples</p>
+<% end %>
+<% @component.examples.each do |example| %>
+  <% example_path = design_system_component_example_path(@component.name, example.slug) %>
+  <section class="lds-example" id="example-<%= example.slug %>">
+    <h3 class="lds-example-title">
+      <%= example.title %>
+      <%= link_to example_path, class: "lds-example-link", title: "Open on its own page", "aria-label": "Open #{example.title} on its own page" do %>
+        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 7H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5" /></svg>
+      <% end %>
+    </h3>
+    <div class="lds-example-frame">
+      <div class="lds-example-preview">
+        <%= design_system_example(example) %>
+      </div>
+      <pre class="lds-code"><code><%= design_system_highlight(example.source) %></code></pre>
+    </div>
+  </section>
+<% end %>

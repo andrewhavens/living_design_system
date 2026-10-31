@@ -1,0 +1,12 @@
+<li>
+  <% if link.children.any? %>
+    <details open>
+      <summary><%= link.title %></summary>
+      <ul class="lds-nav-list">
+        <%= render partial: "living_design_system/shared/nav_link", collection: link.children, as: :link %>
+      </ul>
+    </details>
+  <% else %>
+    <%= link_to link.title, link.url, "aria-current": ("page" if current_page?(link.url)) %>
+  <% end %>
+</li>

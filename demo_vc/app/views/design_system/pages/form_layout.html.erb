@@ -1,0 +1,39 @@
+<% content_for :title, "Form layout" %>
+
+<h1>Form layout</h1>
+<p class="lede">
+  How fields, switches and buttons go together. This page is an ordinary view rendering the
+  real components, so it changes when they do.
+</p>
+
+<h2>A settings form</h2>
+<p>One column, labels above fields, the primary action last. Group related fields in a card.</p>
+<div class="stack" style="max-width: 34rem">
+  <%= render CardComponent.new(title: "Company", description: "Shown on your invoices.") do %>
+    <div class="stack">
+      <%= render Forms::FieldComponent.new(label: "Company name", name: "company", value: "Northwind Trading Co.", required: true) %>
+      <%= render Forms::FieldComponent.new(label: "Billing email", name: "billing_email", type: :email, value: "billing@northwind", error: "Enter a full email address, like name@company.com.") %>
+      <%= render Forms::FieldComponent.new(label: "Invoice footer", name: "footer", type: :textarea, hint: "Payment terms, a thank-you, or your tax number.") %>
+    </div>
+  <% end %>
+
+  <%= render CardComponent.new(title: "Notifications") do %>
+    <div class="stack">
+      <%= render Forms::SwitchComponent.new(label: "Email me when an invoice is paid", name: "notify_paid", checked: true) %>
+      <%= render Forms::SwitchComponent.new(label: "Weekly summary", name: "weekly", description: "Sent on Monday morning.") %>
+    </div>
+  <% end %>
+
+  <div class="cluster">
+    <%= render(ButtonComponent.new(type: :submit)) { "Save changes" } %>
+    <%= render(ButtonComponent.new(variant: :ghost)) { "Cancel" } %>
+  </div>
+</div>
+
+<h2>Rules of thumb</h2>
+<table class="spec-table">
+  <tr><th>Do</th><th>Because</th></tr>
+  <tr><td>Put the error under its field</td><td>People fix a problem where they see it</td></tr>
+  <tr><td>Mark required fields, not optional ones</td><td>Most fields in a short form are required anyway</td></tr>
+  <tr><td>Keep the primary button on the left, after the fields</td><td>It's where the eye lands after the last field</td></tr>
+</table>

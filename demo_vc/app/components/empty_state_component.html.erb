@@ -1,0 +1,10 @@
+<div class="empty-state">
+  <span class="empty-state__icon"><%= render IconComponent.new(name: @icon, size: 24) %></span>
+  <h3 class="empty-state__title"><%= @title %></h3>
+  <% if @description %>
+    <p class="empty-state__description"><%= @description %></p>
+  <% end %>
+  <% if action? %>
+    <div class="empty-state__action"><%= action %></div>
+  <% end %>
+</div>

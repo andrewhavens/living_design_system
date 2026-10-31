@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= [content_for(:title), LivingDesignSystem.config.title].compact_blank.join(" · ") %></title>
+    <link rel="stylesheet" href="/demo.css">
+    <script src="/demo.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="topbar__brand" href="<%= design_system_path %>">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="8" cy="9" r="6" fill="#5443d8" />
+          <circle cx="16" cy="11" r="5" fill="#807ff5" />
+          <circle cx="11" cy="17" r="4.5" fill="#3a2e91" />
+        </svg>
+        Juniper
+      </a>
+      <span class="topbar__section">Design System</span>
+      <span class="topbar__note">A demo of <code>living_design_system</code></span>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <%= render "living_design_system/shared/navigation" %>
+      </aside>
+      <main class="content">
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+<div class="field<%= " field--invalid" if @error %>">
+  <label class="field__label" for="<%= field_id %>">
+    <%= @label %>
+    <% if @required %>
+      <span class="field__required">Required</span>
+    <% end %>
+  </label>
+  <% if @type == :textarea %>
+    <%= tag.textarea(@value, rows: 3, **input_options) %>
+  <% else %>
+    <%= tag.input(type: @type, value: @value, **input_options) %>
+  <% end %>
+  <% if @error %>
+    <p class="field__error" id="<%= field_id %>-help"><%= @error %></p>
+  <% elsif @hint %>
+    <p class="field__hint" id="<%= field_id %>-help"><%= @hint %></p>
+  <% end %>
+</div>

@@ -1,0 +1,10 @@
+<label class="switch">
+  <%= tag.input(type: "checkbox", role: "switch", name: @name, class: "switch__input", checked: @checked, disabled: @disabled) %>
+  <span class="switch__track" aria-hidden="true"></span>
+  <span class="switch__text">
+    <span class="switch__label"><%= @label %></span>
+    <% if @description %>
+      <span class="switch__description"><%= @description %></span>
+    <% end %>
+  </span>
+</label>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= [content_for(:title), LivingDesignSystem.config.title].compact_blank.join(" · ") %></title>
+    <link rel="stylesheet" href="/tailwind.css">
+  </head>
+  <body class="min-h-screen bg-stone-50 text-stone-800 antialiased">
+    <div class="md:grid md:grid-cols-[17rem_minmax(0,1fr)]">
+      <aside class="bg-stone-950 px-4 py-6 md:sticky md:top-0 md:h-screen md:overflow-y-auto">
+        <a href="<%= design_system_path %>" class="flex items-center gap-2 px-3 font-serif text-2xl text-white">
+          <span class="inline-block size-3 rounded-full bg-orange-500"></span>
+          Saffron
+        </a>
+        <p class="mt-1 px-3 text-xs text-stone-500">Design system · Phlex and Tailwind</p>
+        <%= render "living_design_system/shared/navigation" %>
+      </aside>
+      <main class="max-w-4xl min-w-0 px-6 py-10 md:px-12 md:py-14">
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+</html>

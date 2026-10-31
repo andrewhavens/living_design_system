@@ -1,0 +1,15 @@
+<%= design_system_styles_tag %>
+
+<nav class="lds-nav" aria-label="<%= LivingDesignSystem.config.title %>">
+  <% if design_system_page_links.any? %>
+    <h4 class="lds-nav-heading"><%= LivingDesignSystem.config.pages_heading %></h4>
+    <ul class="lds-nav-list">
+      <%= render partial: "living_design_system/shared/nav_link", collection: design_system_page_links, as: :link %>
+    </ul>
+  <% end %>
+
+  <h4 class="lds-nav-heading">Components</h4>
+  <ul class="lds-nav-list">
+    <%= render partial: "living_design_system/shared/nav_link", collection: design_system_component_links, as: :link %>
+  </ul>
+</nav>

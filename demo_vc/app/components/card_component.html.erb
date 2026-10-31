@@ -1,0 +1,21 @@
+<section class="card">
+  <% if header? %>
+    <header class="card__header">
+      <div>
+        <% if @title %>
+          <h3 class="card__title"><%= @title %></h3>
+        <% end %>
+        <% if @description %>
+          <p class="card__description"><%= @description %></p>
+        <% end %>
+      </div>
+      <% if actions? %>
+        <div class="card__actions"><%= actions %></div>
+      <% end %>
+    </header>
+  <% end %>
+  <div class="card__body"><%= content %></div>
+  <% if footer? %>
+    <footer class="card__footer"><%= footer %></footer>
+  <% end %>
+</section>

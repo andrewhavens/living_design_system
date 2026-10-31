@@ -1,0 +1,55 @@
+<div class="hero">
+  <span class="text-caption">Juniper Design System</span>
+  <h1>Everything we build with, as it's built.</h1>
+  <p>
+    Colors, type, and every component in the app, rendered from the code that ships.
+    If it's on these pages, you can use it today.
+  </p>
+</div>
+
+<h2>Foundations</h2>
+<div class="grid">
+  <% {
+    "colors" => "The brand, gray and feedback palettes.",
+    "typography" => "Eight text styles and how to write for them.",
+    "spacing" => "The spacing scale, corners and shadows.",
+    "form_layout" => "How fields and buttons go together."
+  }.each do |page, text| %>
+    <a class="link-card" href="<%= design_system_page_path(page) %>">
+      <span class="link-card__title"><%= page.humanize %> <%= render IconComponent.new(name: :arrow_right, size: 16) %></span>
+      <p class="link-card__text"><%= text %></p>
+    </a>
+  <% end %>
+</div>
+
+<h2>Components</h2>
+<p>A few of them, live. The full list is in the navigation.</p>
+<div class="stack">
+  <div class="grid">
+    <%= render StatComponent.new(label: "Revenue", value: "$48,210", change: "+12.4%", trend: :up, hint: "vs. last month") %>
+    <%= render StatComponent.new(label: "Active projects", value: "132", change: "+8", trend: :up, hint: "vs. last month") %>
+    <%= render StatComponent.new(label: "Churn", value: "2.1%", change: "+0.4 pts", trend: :down, hint: "vs. last month") %>
+  </div>
+
+  <%= render CardComponent.new(title: "Team members", description: "3 of 5 seats used") do |card| %>
+    <% card.with_actions do %>
+      <%= render ButtonComponent.new(variant: :secondary, size: :sm, href: design_system_component_path("button")) do |button| %>
+        <% button.with_icon(:plus) %>
+        Invite
+      <% end %>
+    <% end %>
+    <div class="stack">
+      <% {"Amara Okafor" => [:success, "Owner"], "Jonas Lindqvist" => [:info, "Admin"], "Mei Tanaka" => [:neutral, "Member"]}.each do |name, (tone, role)| %>
+        <div class="cluster">
+          <%= render AvatarComponent.new(name: name, size: :sm) %>
+          <span style="flex: 1"><%= name %></span>
+          <%= render(BadgeComponent.new(tone: tone)) { role } %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render AlertComponent.new(title: "These are the real components") do %>
+    This page is a view in <code>app/views/design_system/pages</code>, rendering the same classes the app does.
+  <% end %>
+</div>

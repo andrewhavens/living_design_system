@@ -1,0 +1,40 @@
+@import "tailwindcss" source(none);
+
+/* Components, views and layouts. */
+@source "../../../app";
+
+/* Every @example's source, kept current by living_design_system (see its initializer). */
+@source "../../../tmp/living_design_system/examples.html";
+
+/* The living design system's own pages, matched to Saffron. Rules outside a layer, like
+   these, override the gem's styles. */
+:root {
+  --lds-border-color: #e7e5e4;
+  --lds-muted-color: #78716c;
+  --lds-link-color: #c2410c;
+  --lds-radius: 1rem;
+  --lds-preview-background: #ffffff;
+  --lds-preview-padding: 2rem;
+}
+
+.lds-page-title { @apply mb-3 font-serif text-4xl font-normal tracking-tight text-stone-900; }
+.lds-section-title { @apply mt-12 mb-3 font-serif text-2xl font-normal text-stone-900; }
+.lds-description { @apply max-w-2xl text-lg text-stone-600; }
+.lds-note { @apply mt-4 max-w-2xl rounded-xl border-0 bg-orange-50 px-4 py-3 text-orange-900; }
+.lds-note p { @apply m-0; }
+
+.lds-args { @apply w-full text-sm; }
+.lds-args th { @apply text-xs font-semibold tracking-wider uppercase; }
+.lds-args td { @apply py-3; }
+.lds-args td code { @apply rounded bg-stone-200/70 px-1.5 py-0.5 text-[0.8125rem] text-stone-800; }
+
+.lds-example { @apply mt-8; }
+.lds-example-title { @apply text-base font-semibold text-stone-900; }
+.lds-example-frame { @apply bg-white shadow-sm; }
+
+.lds-nav-heading { @apply mt-6 mb-2 px-3 text-xs font-semibold tracking-widest text-stone-500 uppercase; }
+.lds-nav-list { @apply m-0 text-sm; }
+.lds-nav-list .lds-nav-list { @apply ml-3 border-l border-stone-800 pl-2; }
+.lds-nav-list a { @apply block rounded-lg px-3 py-1.5 text-stone-400 no-underline hover:bg-stone-900 hover:text-white; }
+.lds-nav-list a[aria-current="page"] { @apply bg-orange-600 font-medium text-white; }
+.lds-nav-list summary { @apply rounded-lg px-3 py-1.5 text-stone-400; }

@@ -1,0 +1,12 @@
+<div class="stat">
+  <div class="stat__label"><%= @label %></div>
+  <div class="stat__value"><%= @value %></div>
+  <% if @change || @hint %>
+    <div class="stat__footer">
+      <% if @change %>
+        <span class="stat__change stat__change--<%= @trend %>"><%= @change %></span>
+      <% end %>
+      <%= @hint %>
+    </div>
+  <% end %>
+</div>

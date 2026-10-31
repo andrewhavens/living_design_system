@@ -1,0 +1,42 @@
+<% content_for :title, "Typography" %>
+
+<h1>Typography</h1>
+<p class="lede">
+  Juniper sets everything in Inter, falling back to the system font, with a monospace for code
+  and numbers that line up. There are eight styles. If a design needs a ninth, talk to us first.
+</p>
+
+<h2>Styles</h2>
+<table class="spec-table">
+  <tr><th>Sample</th><th>Class</th><th>Use</th></tr>
+  <% {
+    "text-display" => ["Good work ships", "Marketing and empty first-run screens"],
+    "text-title" => ["Invoices", "The one title on a page"],
+    "text-heading" => ["Payment history", "Sections of a page"],
+    "text-subheading" => ["Billing address", "Cards and groups inside a section"],
+    "text-body" => ["Invoices you send will show up here.", "Everything people read"],
+    "text-small" => ["Updated 3 minutes ago", "Hints, metadata, table details"],
+    "text-caption" => ["Last 30 days", "Labels over groups and columns"],
+    "text-code" => ["INV-2026-1042", "Code, ids and reference numbers"]
+  }.each do |style, (sample, use)| %>
+    <tr>
+      <td><span class="<%= style %>"><%= sample %></span></td>
+      <td><code>.<%= style %></code></td>
+      <td><%= use %></td>
+    </tr>
+  <% end %>
+</table>
+
+<h2>Writing</h2>
+<p>How the words read matters as much as how they're set.</p>
+<div class="grid">
+  <%= render CardComponent.new(title: "Sentence case") do %>
+    <p>“Create invoice”, not “Create Invoice”. Capitals are for names.</p>
+  <% end %>
+  <%= render CardComponent.new(title: "Say what happens") do %>
+    <p>Label a button with its action: “Delete project”, not “OK”.</p>
+  <% end %>
+  <%= render CardComponent.new(title: "Short lines") do %>
+    <p>Keep body text under 70 characters a line, so it's easy to follow.</p>
+  <% end %>
+</div>

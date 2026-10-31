@@ -1,0 +1,9 @@
+/pkg/
+/spec/dummy/log/
+/spec/dummy/tmp/
+/tmp/
+/demo_vc/log/
+/demo_vc/tmp/
+/demo_phlex/log/
+/demo_phlex/tmp/
+/demo_phlex/public/tailwind.css

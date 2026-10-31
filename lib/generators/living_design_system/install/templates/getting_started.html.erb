@@ -1,0 +1,20 @@
+<h1>Getting Started</h1>
+
+<p>
+  Every view in <code>app/views/design_system/pages</code> shows up as a page in the design system.
+  Use pages for foundations that aren't a single component, like color, typography, or form layout.
+</p>
+
+<p>
+  Components are documented from the YARD comment above their class:
+</p>
+
+<pre><code>
+# A button for primary and secondary actions.
+#
+# @example Primary
+#   &lt;%= render(ButtonComponent.new(style: :primary)) { "Save" } %&gt;
+#
+# @param style [Symbol] &lt;%= one_of(ButtonComponent::STYLE_OPTIONS) %&gt;
+class ButtonComponent &lt; ViewComponent::Base
+</code></pre>

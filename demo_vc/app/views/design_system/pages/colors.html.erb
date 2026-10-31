@@ -1,0 +1,57 @@
+<% content_for :title, "Colors" %>
+
+<h1>Colors</h1>
+<p class="lede">
+  Juniper has one brand color, a cool gray for everything structural, and four feedback colors.
+  Each is a CSS variable, and the values below are read from the stylesheet.
+</p>
+
+<h2>Brand</h2>
+<p>Use 600 for actions and links, 50 and 100 for tinted backgrounds.</p>
+<div class="swatches">
+  <%= render partial: "design_system/pages/swatch", collection: %w[50 100 200 300 400 500 600 700 800 900].map { |step| "brand-#{step}" }, as: :token %>
+</div>
+
+<h2>Gray</h2>
+<p>Text, borders and surfaces. Body text is 800 and muted text is 500, which both pass AA on white.</p>
+<div class="swatches">
+  <%= render partial: "design_system/pages/swatch", collection: %w[0 50 100 200 300 400 500 600 700 800 900].map { |step| "gray-#{step}" }, as: :token %>
+</div>
+
+<h2>Feedback</h2>
+<p>Each feedback color has a 600 for text and icons and a 50 for the background behind them.</p>
+<div class="swatches">
+  <%= render partial: "design_system/pages/swatch", collection: %w[success-50 success-600 warning-50 warning-600 danger-50 danger-600 info-50 info-600], as: :token %>
+</div>
+
+<h2>In use</h2>
+<p>The feedback colors as people meet them:</p>
+<div class="stack">
+  <div class="cluster">
+    <%= render(BadgeComponent.new(tone: :success)) { "Paid" } %>
+    <%= render(BadgeComponent.new(tone: :warning)) { "Due soon" } %>
+    <%= render(BadgeComponent.new(tone: :danger)) { "Overdue" } %>
+    <%= render(BadgeComponent.new(tone: :info)) { "In review" } %>
+  </div>
+  <%= render(AlertComponent.new(tone: :success, title: "Invoice sent")) { "We emailed invoice #1042 to billing@northwind.example." } %>
+</div>
+
+<h2>Semantic tokens</h2>
+<p>Components use these names, not the scales, so a theme can change them in one place.</p>
+<table class="spec-table">
+  <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+  <% {
+    "color-bg" => "The page behind everything",
+    "color-surface" => "Cards, inputs, dialogs",
+    "color-text" => "Body text",
+    "color-text-muted" => "Hints, captions, secondary text",
+    "color-border" => "Dividers and outlines",
+    "color-accent" => "Links and primary actions"
+  }.each do |token, use| %>
+    <tr>
+      <td><code>--<%= token %></code></td>
+      <td><code data-token="--<%= token %>"></code></td>
+      <td><%= use %></td>
+    </tr>
+  <% end %>
+</table>

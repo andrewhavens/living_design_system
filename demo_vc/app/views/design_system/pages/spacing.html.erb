@@ -1,0 +1,50 @@
+<% content_for :title, "Spacing" %>
+
+<h1>Spacing</h1>
+<p class="lede">
+  One scale sets the gaps between things, the padding inside them, and their rounded corners.
+  Using it everywhere is most of what makes separate screens feel like one product.
+</p>
+
+<h2>Scale</h2>
+<p>Steps 1 to 4 space things inside a component. Steps 5 to 8 separate components and sections.</p>
+<table class="spec-table">
+  <tr><th>Token</th><th>Size</th><th></th></tr>
+  <% (1..8).each do |step| %>
+    <tr>
+      <td><code>--space-<%= step %></code></td>
+      <td><code data-token="--space-<%= step %>"></code></td>
+      <td style="width: 60%"><div class="space-bar" style="width: var(--space-<%= step %>)"></div></td>
+    </tr>
+  <% end %>
+</table>
+
+<h2>Radius</h2>
+<p>Small things get small corners: controls use sm and md, surfaces use lg, pills and avatars are full.</p>
+<div class="sample-row">
+  <% %w[sm md lg full].each do |size| %>
+    <figure>
+      <div class="shape-sample" style="border-radius: var(--radius-<%= size %>)"></div>
+      <figcaption><code>--radius-<%= size %></code></figcaption>
+    </figure>
+  <% end %>
+</div>
+
+<h2>Elevation</h2>
+<p>Shadows say how far something sits above the page: sm for cards, md for menus, lg for dialogs.</p>
+<div class="sample-row">
+  <% %w[sm md lg].each do |size| %>
+    <figure>
+      <div class="shadow-sample" style="box-shadow: var(--shadow-<%= size %>); width: 100%">--shadow-<%= size %></div>
+    </figure>
+  <% end %>
+</div>
+
+<h2>Layout helpers</h2>
+<p>Three classes cover most arrangements, so components rarely need margins of their own.</p>
+<table class="spec-table">
+  <tr><th>Class</th><th>Use</th></tr>
+  <tr><td><code>.stack</code></td><td>Things in a column, evenly spaced</td></tr>
+  <tr><td><code>.cluster</code></td><td>Things in a row that wraps, like buttons or badges</td></tr>
+  <tr><td><code>.grid</code></td><td>Equal columns that reflow to fit, like cards or stats</td></tr>
+</table>

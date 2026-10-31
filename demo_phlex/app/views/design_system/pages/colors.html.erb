@@ -1,0 +1,32 @@
+<% content_for :title, "Colors" %>
+
+<h1 class="font-serif text-4xl tracking-tight text-stone-900">Colors</h1>
+<p class="mt-3 max-w-2xl text-lg text-stone-600">
+  Saffron is warm and quiet: stone for nearly everything, and orange where we want the eye
+  to go. Colors come straight from Tailwind's palette, so there's nothing to keep in sync.
+</p>
+
+<% {
+  "Stone" => ["Text, borders and surfaces.", %w[bg-stone-50 bg-stone-100 bg-stone-200 bg-stone-300 bg-stone-400 bg-stone-500 bg-stone-600 bg-stone-700 bg-stone-800 bg-stone-900 bg-stone-950]],
+  "Orange" => ["The accent. Use 600 for actions and 700 for text on a light background.", %w[bg-orange-50 bg-orange-100 bg-orange-200 bg-orange-300 bg-orange-400 bg-orange-500 bg-orange-600 bg-orange-700 bg-orange-800 bg-orange-900]],
+  "Feedback" => ["Green for done, amber for waiting, red for a problem. Each pairs a 100 background with 800 text.", %w[bg-emerald-100 bg-emerald-800 bg-amber-100 bg-amber-800 bg-red-100 bg-red-800]]
+}.each do |name, (text, swatches)| %>
+  <h2 class="mt-12 font-serif text-2xl text-stone-900"><%= name %></h2>
+  <p class="mt-1 mb-4 text-stone-600"><%= text %></p>
+  <div class="grid grid-cols-3 gap-3 sm:grid-cols-6">
+    <% swatches.each do |swatch| %>
+      <div class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+        <div class="h-14 <%= swatch %>"></div>
+        <code class="block px-2.5 py-2 text-xs text-stone-600"><%= swatch.delete_prefix("bg-") %></code>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<h2 class="mt-12 font-serif text-2xl text-stone-900">In use</h2>
+<p class="mt-1 mb-4 text-stone-600">The feedback colors as people meet them:</p>
+<div class="flex flex-wrap gap-2">
+  <%= render(Components::Badge.new(tone: :green)) { "Vegetarian" } %>
+  <%= render(Components::Badge.new(tone: :amber)) { "Needs photos" } %>
+  <%= render(Components::Badge.new(tone: :red)) { "Contains nuts" } %>
+</div>

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Ruby ${{ matrix.ruby }}, Rails ${{ matrix.rails }}, ViewComponent ${{ matrix.view_component }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ruby: "3.2", rails: "7.1", view_component: "3.0"}
+          - {ruby: "3.3", rails: "7.2", view_component: "3.23"}
+          - {ruby: "3.4", rails: "8.0", view_component: "4.0"}
+          - {ruby: "4.0", rails: "8.1", view_component: "4.20"}
+    env:
+      RAILS_VERSION: ${{ matrix.rails }}
+      VIEW_COMPONENT_VERSION: ${{ matrix.view_component }}
+    steps:
+      - uses: actions/checkout@v4
+      # The lockfile pins the newest versions. Each row resolves its own.
+      - run: rm Gemfile.lock
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - run: bundle exec rspec
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+      - run: bundle exec standardrb

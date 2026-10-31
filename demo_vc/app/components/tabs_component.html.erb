@@ -1,0 +1,5 @@
+<nav class="tabs" aria-label="Views">
+  <% @tabs.each do |key, label| %>
+    <%= link_to label, tab_url(key), class: "tabs__tab", "aria-current": ("page" if current?(key)) %>
+  <% end %>
+</nav>
